@@ -1,22 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-//https://chatgpt.com/share/6a9a94ed-eb30-83ed-93bb-26bab9a63982
-
-int main(void)
-{
-    printf("Before malloc\n");
-
-    int *p = malloc(10 * sizeof(int));
-
-    printf("After malloc: %p\n", (void *)p);
-
-    free(p);
-    return 0;
-}
-
-
-/*#include <stdio.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "array.h"
@@ -58,8 +43,17 @@ void write_big_matrix(int xdim){
 
 void test_insert_back(int n){
     Array A= array_new(100);
-    //for( int i = 0; i< n; i++)
-    //array_insertBack(&A, 0);
+    for( int i = 0; i< n; i++)
+        array_insertBack(&A, 0);
+    array_destroy(A);
+}
+void test_expansion(int n){
+    Array A= array_new(100);
+    for( int i = 0; i< n; i++)
+        array_insertBack(&A, i);
+    for( int i = 0; i< n; i++)
+        if(A.data[i] != i)
+            printf("wrong data at %i, was %i\n", i, A.data[i]);
     array_destroy(A);
 }
 
@@ -76,9 +70,12 @@ int main(int argc, char *argv[])
             break;
         case(2):
             test_insert_back(atoi(argv[2]));
+            break;
+        case(3):
+            test_expansion(atoi(argv[2]));
+        
     }
 
     printf("completed\n");
     return 0;
 }
-*/

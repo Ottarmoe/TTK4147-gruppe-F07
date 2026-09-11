@@ -91,13 +91,19 @@ long array_length(Array a)
 void array_reserve(Array *a, long capacity)
 {
     long* newmem = malloc(capacity*sizeof(long));
-    memcpy(newmem, a->data, a->capacity*sizeof(long));
+    //memcpy(newmem, a->data, a->capacity*sizeof(long));
+    for(int i = 0; i<a->capacity; ++i)
+        newmem[i] = a->data[i];
     free(a->data);
     a->data = newmem;
+    a->capacity = capacity;
 }
 
 // Modifiers
 void array_insertBack(Array *a, long stuff)
 {
-    a->data[a->back++] = stuff;
+    if(a->back >= a->capacity)
+        array_reserve(a, a->capacity*2);
+    a->data[a->back] = stuff;
+    a->back++;
 }

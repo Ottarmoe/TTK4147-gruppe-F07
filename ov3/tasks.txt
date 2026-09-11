@@ -1,0 +1,6 @@
+# ID arrival_time total_runtime
+0 0 150
+1 15 60
+2 35 40
+3 75 50
+4 55 20

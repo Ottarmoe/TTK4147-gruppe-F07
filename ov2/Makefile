@@ -2,10 +2,10 @@
 TARGET = memory
 
 # compiler flags
-CFLAGS = -g -Wall -std=gnu11 -fsanitize=address
+CFLAGS = -g -Wall -std=gnu11
 
 # linker flags
-LDFLAGS = -g -fsanitize=address
+LDFLAGS = -g
 
 # list of sources
 SOURCES = $(shell find -name "*.c")
