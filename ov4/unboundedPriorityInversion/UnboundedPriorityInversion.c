@@ -10,8 +10,10 @@
 #include <stdint.h>
 #include <semaphore.h>
 #include <inttypes.h>
+#include <sys/types.h>
 
 sem_t sem;
+pthread_mutex_t mut;
 pthread_barrier_t barrier;
 pthread_t threadL, threadM, threadH;
 
@@ -78,6 +80,12 @@ int main()
         Set the mutex protocol in the attribute
         Initialixe the mutex with the attribute
     */
+	pthread_mutexattr_t attr;
+	pthread_mutexattr_init(&attr);
+	pthread_mutexattr_setprotocol(& attr, PTHREAD_PRIO_INHERIT);
+	pthread_mutex_init(&mut, &attr);
+
+
 	// Create tasks
 	int policy = SCHED_RR;
 	create_and_start_task(&threadL, low_f, policy, 1);
@@ -115,14 +123,16 @@ void *high_f(void *arg)
 	print_pri(&threadH, "H1: high usleep\n");
 	usleep(200 * 1000);
 	print_pri(&threadH, "H3: high priority thread waits lock\n");
-	sem_wait(&sem);
+	//sem_wait(&sem);
+	pthread_mutex_lock(&mut);
 	print_pri(&threadH, "H4: high priority thread has lock\n");
 	print_pri(&threadH, "H5: high priority thread runs with lock\n");
 	busy_wait_ms(100);
 	print_pri(&threadH, "H6: high priority thread runs with lock\n");
 	busy_wait_ms(100);
 	print_pri(&threadH, "H7: high priority thread return lock\n");
-	sem_post(&sem);
+	//sem_post(&sem);
+	pthread_mutex_unlock(&mut);
 
 	return NULL;
 }
@@ -158,7 +168,8 @@ void *low_f(void *arg)
 	pthread_barrier_wait(&barrier);
 
 	print_pri(&threadL, "L1: low priority thread waits lock\n");
-	sem_wait(&sem);
+	//sem_wait(&sem);
+	pthread_mutex_lock(&mut);
 	print_pri(&threadL, "L2: low priority thread has lock\n");
 	print_pri(&threadL, "L3: low priority thread runs with lock\n");
 	busy_wait_ms(100);
@@ -167,7 +178,8 @@ void *low_f(void *arg)
 	print_pri(&threadL, "L5: low priority thread runs with lock\n");
 	busy_wait_ms(100);
 	print_pri(&threadL, "L6: low priority thread return lock\n");
-	sem_post(&sem);
+	//sem_post(&sem);
+	pthread_mutex_unlock(&mut);
 
 	return NULL;
 }

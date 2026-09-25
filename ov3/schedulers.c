@@ -76,7 +76,7 @@ void round_robin(struct Task **tasks, int taskCount, int timeout, int quantum)
 // Implement your schedulers here!
 void first_come_first_served(struct Task **tasks, int taskCount, int timeout)
 {
-     int taskIndex = 0;
+    int taskIndex = 0;
 
     do
     {
